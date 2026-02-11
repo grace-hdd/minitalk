@@ -1,0 +1,12 @@
+# Object files
+*.o
+*.a
+
+# Executables
+client
+server
+
+# Temporary files
+*~
+*.swp
+.DS_Store

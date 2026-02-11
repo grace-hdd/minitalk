@@ -1,28 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minitalk.h                                         :+:      :+:    :+:   */
+/*   handlers2.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: grhaddad <grhaddad@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/16 11:09:39 by grhaddad          #+#    #+#             */
-/*   Updated: 2025/09/16 11:42:09 by grhaddad         ###   ########.fr       */
+/*   Created: 2025/06/21 11:18:57 by grhaddad          #+#    #+#             */
+/*   Updated: 2025/06/21 14:21:00 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MINITALK_H
-# define MINITALK_H
+#include "ft_printf.h"
 
-# include <signal.h>
-# include <unistd.h>
-# include <stdlib.h>
-# include "libft/libft.h"
-
-typedef struct s_status
+int	handle_hex_lower(va_list args)
 {
-	int ack;
-	int bits;
-	int chars;
-}	t_status;
+	unsigned int	n;
 
-#endif
+	n = va_arg(args, unsigned int);
+	return (ft_puthex(n, 0));
+}
+
+int	handle_hex_upper(va_list args)
+{
+	unsigned int	n;
+
+	n = va_arg(args, unsigned int);
+	return (ft_puthex(n, 1));
+}
+
+int	handle_percent(void)
+{
+	ft_putchar_fd('%', 1);
+	return (1);
+}
